@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172b70">
+<title>FREE RECHARGE FOR 3 MONTH | GSP</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#3157d5;--purple:#7047c8;--ink:#17213d;--muted:#69738d}
+body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:linear-gradient(145deg,#eef4ff,#f5efff);display:flex;align-items:center;justify-content:center;padding:22px}
+.wrap{width:100%;max-width:440px}
+.brand{text-align:center;margin-bottom:18px}
+.logo{width:58px;height:58px;border-radius:19px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:white;font-weight:900;font-size:22px;margin:0 auto 10px;box-shadow:0 10px 25px #536bd044}
+.brand h1{font-size:20px;margin:0;letter-spacing:.5px}
+.brand p{font-size:12px;color:var(--muted);margin:7px 0 0}
+.card{background:#fff;border:1px solid #e7eaff;border-radius:24px;padding:25px;box-shadow:0 18px 50px #293d7b16}
+.page{display:none}.page.active{display:block}
+.step{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:9px}
+h2{font-size:23px;margin:0 0 8px}
+.sub{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 22px}
+label{display:block;font-size:12px;font-weight:700;margin:15px 0 7px}
+select,input{width:100%;padding:14px 13px;border:1px solid #dce2f2;border-radius:12px;background:#fbfcff;font-size:15px;outline:none;color:var(--ink)}
+select:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3157d51a}
+button{width:100%;border:0;border-radius:13px;padding:15px 16px;margin-top:19px;background:linear-gradient(100deg,var(--blue),var(--purple));color:#fff;font-weight:800;font-size:14px;letter-spacing:.5px;cursor:pointer;box-shadow:0 9px 20px #5264c333}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.note{font-size:11px;color:#7b849a;line-height:1.5;margin-top:15px;text-align:center}
+.progress-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin:18px 0 8px}
+.track{height:10px;background:#edf0fa;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#3157d5,#8c54d8);border-radius:99px;transition:width .35s}
+.share{background:#16a765;box-shadow:0 8px 18px #16a76530}
+.statusbox{padding:14px;border-radius:12px;background:#f3f6ff;color:#485578;font-size:12px;line-height:1.5;margin-top:16px}
+.msg{font-size:12px;line-height:1.5;margin-top:13px}
+#loadingScreen{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(135deg,#0b1d45,#253f91,#7049c9);color:white;text-align:center;padding:24px}
+#loadingScreen.active{display:flex}
+.loader{width:66px;height:66px;border:6px solid #ffffff40;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loadingScreen h2{color:#fff;margin-top:24px;font-size:22px}
+#loadingScreen p{color:#dce6ff;font-size:13px}
+footer{text-align:center;font-size:10px;color:#8992a8;margin-top:17px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="logo">GSP</div>
+    <h1>FREE RECHARGE FOR 3 MONTH</h1>
+    <p>GSP • Simple information page</p>
+  </div>
+  <main class="card">
+    <section class="page active" id="page1">
+      <div class="step">Step 01 / Details</div>
+      <h2>Enter your details</h2>
+      <p class="sub">Choose your mobile operator and enter your contact details to continue.</p>
+      <form id="detailsForm">
+        <label for="network">Select SIM network</label>
+        <select id="network" required>
+          <option value="">Choose your network</option>
+          <option value="Vi">Vi</option>
+          <option value="Airtel">Airtel</option>
+          <option value="Jio">Jio</option>
+        </select>
+        <label for="mobile">Mobile number</label>
+        <input id="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit number" required>
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="Enter your email" required>
+        <button type="submit" id="detailsConfirm">CONFIRM</button>
+      </form>
+      <p class="note">Demo interface only. Your details are not sent, stored, or used to place a recharge.</p>
+    </section>
+
+    <section class="page" id="page2">
+      <div class="step">Step 02 / Share</div>
+      <h2>Share this page</h2>
+      <p class="sub">You can share the website link with friends. The progress below counts button clicks only; it cannot confirm that messages were sent or received.</p>
+      <button class="share" id="shareBtn" type="button">SHARE ON WHATSAPP</button>
+      <div class="progress-head"><span>Share button progress</span><span id="percent">0%</span></div>
+      <div class="track"><div class="fill" id="progressFill"></div></div>
+      <button id="page2Confirm" type="button" disabled>CONFIRM</button>
+      <p class="note">Progress is a local visual demo, not a verification of five successful shares.</p>
+    </section>
+
+    <section class="page" id="page3">
+      <div class="step">Step 03 / Status</div>
+      <h2>Check status</h2>
+      <p class="sub">This demo cannot access operator systems or verify an actual recharge.</p>
+      <button id="checkStatus" type="button">CHECK RECHARGE STATUS</button>
+      <div class="statusbox" id="msg3" aria-live="polite">Tap the button to view the status information.</div>
+    </section>
+  </main>
+  <footer>GSP • Demo website • Not affiliated with Vi, Airtel or Jio</footer>
+</div>
+
+<div id="loadingScreen" aria-live="polite" aria-label="Loading">
+  <div class="loader"></div>
+  <h2>GSP LOADING...</h2>
+  <p id="loadingText">Please wait...</p>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let progress = 0;
+let shareBusy = false;
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+  $(id).classList.add("active");
+}
+function startLoading(message, callback, delay = 1600){
+  $("loadingText").textContent = message;
+  $("loadingScreen").classList.add("active");
+  window.setTimeout(() => {
+    $("loadingScreen").classList.remove("active");
+    if (typeof callback === "function") callback();
+  }, delay);
+}
+
+$("detailsForm").addEventListener("submit", function(event){
+  event.preventDefault();
+  const network = $("network").value;
+  const mobile = $("mobile").value.trim();
+  const email = $("email").value.trim();
+  if(!network || !/^[6-9]\d{9}$/.test(mobile) || !$("email").checkValidity()){
+    alert("Please enter a valid 10-digit mobile number and email address.");
+    return;
+  }
+  startLoading("Checking the entered details...", () => showPage("page2"), 1800);
+});
+
+$("shareBtn").addEventListener("click", function(){
+  if(shareBusy || progress >= 100) return;
+  shareBusy = true;
+  const message = "Check this GSP demo page. Please verify any recharge offer with your mobile operator before sharing personal information: " + window.location.href;
+  const whatsappUrl = "https://wa.me/?text=" + encodeURIComponent(message);
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  window.setTimeout(() => {
+    progress = Math.min(progress + 20, 100);
+    $("progressFill").style.width = progress + "%";
+    $("percent").textContent = progress + "%";
+    if(progress >= 100) $("page2Confirm").disabled = false;
+    shareBusy = false;
+  }, 2000);
+});
+
+$("page2Confirm").addEventListener("click", function(){
+  if(progress < 100) return;
+  startLoading("Opening the next step...", () => showPage("page3"), 1800);
+});
+
+$("checkStatus").addEventListener("click", function(){
+  $("msg3").textContent = "Checking...";
+  startLoading("Checking recharge status...", () => {
+    $("msg3").textContent = "Status cannot be verified by this demo website. No recharge has been placed and no confirmation email has been sent. Please check directly in your mobile operator's official app or website.";
+  }, 2500);
+});
+</script>
+</body>
+</html>
